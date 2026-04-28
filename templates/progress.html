@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#0059cc"/>
+    <title>Progress Tracker - EDU-PATH</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        // Initial theme check to prevent flickering
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.className = savedTheme;
+        })();
+
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#dde9ff",
+                        "tertiary-fixed-dim": "#cfb8e7",
+                        "secondary-fixed": "#dce2f9",
+                        "surface-container-highest": "#d3e3ff",
+                        "on-surface-variant": "#416189",
+                        "primary-fixed": "#4c87fd",
+                        "secondary-dim": "#4c5366",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#000000",
+                        "secondary": "#585f72",
+                        "on-surface": "#0e335a",
+                        "surface-variant": "#d3e3ff",
+                        "error-dim": "#67040d",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#3c7aef",
+                        "on-tertiary-container": "#503e65",
+                        "on-tertiary-fixed-variant": "#59476f",
+                        "tertiary-container": "#dec5f5",
+                        "outline-variant": "#95b4e1",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-dim": "#5e4b73",
+                        "on-secondary": "#f9f8ff",
+                        "on-background": "#0e335a",
+                        "surface-dim": "#c5dbff",
+                        "on-tertiary-fixed": "#3c2a50",
+                        "tertiary-fixed": "#dec5f5",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#fa746f",
+                        "secondary-container": "#dce2f9",
+                        "on-secondary-container": "#4b5164",
+                        "surface-tint": "#0059cc",
+                        "outline": "#5e7ca7",
+                        "background": "#f8f9ff",
+                        "tertiary": "#6a5780",
+                        "on-tertiary": "#fff6ff",
+                        "secondary-fixed-dim": "#ced4eb",
+                        "on-primary-container": "#000312",
+                        "on-secondary-fixed": "#383f51",
+                        "inverse-primary": "#558dff",
+                        "on-primary-fixed-variant": "#001337",
+                        "on-error-container": "#6e0a12",
+                        "primary": "#0059cc",
+                        "on-primary": "#f9f8ff",
+                        "primary-container": "#4c87fd",
+                        "on-error": "#fff7f6",
+                        "on-secondary-fixed-variant": "#545b6e",
+                        "primary-dim": "#004db4",
+                        "inverse-on-surface": "#8f9eb5",
+                        "surface-container": "#e6eeff",
+                        "error": "#a83836",
+                        "inverse-surface": "#010f21"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .checklist-item {
+            transition: all 0.2s ease;
+        }
+        .checklist-item:hover {
+            background: #dde9ff;
+        }
+        .checklist-label.is-checked {
+            background: #dce2f9;
+            border-color: #585f72;
+        }
+        .checklist-label.is-checked .check-icon {
+            background: #0059cc;
+            border-color: #0059cc;
+        }
+        .checklist-label.is-checked .check-icon span {
+            color: white !important;
+        }
+        .checklist-label.is-checked .checklist-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .progress-ring circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+    </style>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+    <!-- SideNavBar -->
+    <aside class="h-screen w-64 flex flex-col sticky left-0 top-0 bg-slate-50 dark:bg-slate-900 py-8 px-6 z-50">
+        <div class="mb-12">
+            <a href="/" class="text-2xl font-black tracking-tighter text-blue-700 dark:text-blue-400">EDU-PATH</a>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant mt-1">Academic Sanctuary</p>
+        </div>
+        <nav class="flex-1 space-y-2">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="/">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-inter tracking-tight">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="/quiz">
+                <span class="material-symbols-outlined">auto_stories</span>
+                <span class="font-inter tracking-tight">Career Quiz</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20" href="/progress">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-inter tracking-tight">Progress</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="/resources">
+                <span class="material-symbols-outlined">library_books</span>
+                <span class="font-inter tracking-tight">Resources</span>
+            </a>
+        </nav>
+        <div class="mt-auto space-y-4">
+            {% if logged_in %}
+            <a href="/logout" class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+            {% else %}
+            <a href="/login" class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50">
+                <span class="material-symbols-outlined">login</span>
+                <span>Login</span>
+            </a>
+            {% endif %}
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+        <!-- TopNavBar -->
+        <header class="sticky top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center h-20 px-12 ml-0 shadow-sm shadow-blue-900/5">
+            <div class="flex items-center gap-8">
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl w-64 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Search curriculum..." type="text"/>
+                </div>
+            </div>
+            <nav class="flex items-center gap-12">
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="/">Dashboard</a>
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="/quiz">Career Quiz</a>
+                <a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-inter text-sm font-medium tracking-wide" href="/progress">Progress</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button id="theme-toggle" class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+                {% if logged_in %}
+                <a href="/logout" class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container ring-4 ring-surface-container-low flex items-center justify-center bg-primary text-on-primary font-bold" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
+                {% else %}
+                <a href="/login" class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container ring-4 ring-surface-container-low flex items-center justify-center bg-primary text-on-primary font-bold">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-12 py-16 max-w-6xl mx-auto w-full">
+            <!-- Header Section -->
+            <section class="mb-12">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="material-symbols-outlined text-primary">analytics</span>
+                    <span class="text-sm font-bold text-primary uppercase tracking-wider">Progress Tracker</span>
+                </div>
+                <h1 class="text-5xl font-black tracking-tighter text-on-surface mb-4">Your Learning Journey</h1>
+                <p class="text-lg text-on-surface-variant max-w-2xl">Track your progress through the curriculum and celebrate each milestone on your path to mastery.</p>
+            </section>
+
+            <!-- Stats Overview -->
+            <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <!-- Overall Progress Circle -->
+                <div class="md:col-span-1 bg-surface-container-lowest rounded-2xl p-8 flex flex-col items-center justify-center border border-outline-variant/10">
+                    <div class="relative w-32 h-32 mb-4">
+                        <svg class="progress-ring w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="var(--surface-container-high)" stroke-width="10"/>
+                            <circle id="progress-circle" cx="60" cy="60" r="54" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292" class="progress-ring-circle"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="progress-percentage" class="text-3xl font-black text-primary">0%</span>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Complete</span>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="bg-surface-container-low rounded-2xl p-8 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">check_circle</span>
+                        </div>
+                        <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Completed</span>
+                    </div>
+                    <span id="completed-count" class="text-4xl font-black text-on-surface">0</span>
+                    <span class="text-sm text-on-surface-variant">Tasks finished</span>
+                </div>
+
+                <div class="bg-surface-container-low rounded-2xl p-8 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 bg-secondary/10 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary">pending_actions</span>
+                        </div>
+                        <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Remaining</span>
+                    </div>
+                    <span id="remaining-count" class="text-4xl font-black text-on-surface">5</span>
+                    <span class="text-sm text-on-surface-variant">Tasks to go</span>
+                </div>
+
+                <div class="bg-surface-container-low rounded-2xl p-8 flex flex-col justify-center">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-10 h-10 bg-tertiary/10 rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-tertiary">calendar_month</span>
+                        </div>
+                        <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Started</span>
+                    </div>
+                    <span class="text-2xl font-black text-on-surface">Today</span>
+                    <span class="text-sm text-on-surface-variant">Journey begins</span>
+                </div>
+            </section>
+
+            <!-- Progress Bar Section -->
+            <section class="bg-surface-container-low rounded-[2rem] p-10 mb-12">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-on-surface">Overall Progress</h3>
+                    <span id="progress-text" class="text-lg font-bold text-primary">0% Complete</span>
+                </div>
+                <div class="h-4 bg-surface-container-highest rounded-full overflow-hidden mb-4">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <p class="text-sm text-on-surface-variant">Complete all tasks below to finish your learning path and earn your certificate.</p>
+            </section>
+
+            <!-- Checklist Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Checklist -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-bold text-on-surface">Learning Checklist</h3>
+                        <button id="reset-progress" class="text-sm font-bold text-primary hover:text-primary-dim transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">refresh</span>
+                            Reset Progress
+                        </button>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 space-y-4" id="checklist-container">
+                        <!-- Checklist Item 1 -->
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task-1" class="checklist-checkbox hidden" data-index="1">
+                            <label for="task-1" class="checklist-label flex items-center gap-4 p-4 rounded-xl border-2 border-surface-container-high cursor-pointer transition-all">
+                                <div class="check-icon w-6 h-6 rounded-md border-2 border-outline-variant flex items-center justify-center transition-all">
+                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="checklist-text font-semibold text-on-surface block">Complete Foundation Module</span>
+                                    <span class="text-sm text-on-surface-variant">Core Theory & Ethics</span>
+                                </div>
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold">Required</span>
+                            </label>
+                        </div>
+
+                        <!-- Checklist Item 2 -->
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task-2" class="checklist-checkbox hidden" data-index="2">
+                            <label for="task-2" class="checklist-label flex items-center gap-4 p-4 rounded-xl border-2 border-surface-container-high cursor-pointer transition-all">
+                                <div class="check-icon w-6 h-6 rounded-md border-2 border-outline-variant flex items-center justify-center transition-all">
+                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="checklist-text font-semibold text-on-surface block">Build First Practice Project</span>
+                                    <span class="text-sm text-on-surface-variant">Apply theoretical knowledge</span>
+                                </div>
+                                <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs font-bold">Project</span>
+                            </label>
+                        </div>
+
+                        <!-- Checklist Item 3 -->
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task-3" class="checklist-checkbox hidden" data-index="3">
+                            <label for="task-3" class="checklist-label flex items-center gap-4 p-4 rounded-xl border-2 border-surface-container-high cursor-pointer transition-all">
+                                <div class="check-icon w-6 h-6 rounded-md border-2 border-outline-variant flex items-center justify-center transition-all">
+                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="checklist-text font-semibold text-on-surface block">Complete Technical Deep-Dive</span>
+                                    <span class="text-sm text-on-surface-variant">Advanced concepts & tools</span>
+                                </div>
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold">Required</span>
+                            </label>
+                        </div>
+
+                        <!-- Checklist Item 4 -->
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task-4" class="checklist-checkbox hidden" data-index="4">
+                            <label for="task-4" class="checklist-label flex items-center gap-4 p-4 rounded-xl border-2 border-surface-container-high cursor-pointer transition-all">
+                                <div class="check-icon w-6 h-6 rounded-md border-2 border-outline-variant flex items-center justify-center transition-all">
+                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="checklist-text font-semibold text-on-surface block">Portfolio Project</span>
+                                    <span class="text-sm text-on-surface-variant">Showcase your skills</span>
+                                </div>
+                                <span class="px-3 py-1 bg-tertiary/10 text-tertiary rounded-full text-xs font-bold">Milestone</span>
+                            </label>
+                        </div>
+
+                        <!-- Checklist Item 5 -->
+                        <div class="checklist-item-wrapper">
+                            <input type="checkbox" id="task-5" class="checklist-checkbox hidden" data-index="5">
+                            <label for="task-5" class="checklist-label flex items-center gap-4 p-4 rounded-xl border-2 border-surface-container-high cursor-pointer transition-all">
+                                <div class="check-icon w-6 h-6 rounded-md border-2 border-outline-variant flex items-center justify-center transition-all">
+                                    <span class="material-symbols-outlined text-white text-sm">check</span>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="checklist-text font-semibold text-on-surface block">Final Certification</span>
+                                    <span class="text-sm text-on-surface-variant">Present to EDU-PATH board</span>
+                                </div>
+                                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">Final</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <!-- Quick Actions -->
+                    <div class="bg-surface-container-low rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-on-surface mb-6">Quick Actions</h4>
+                        <div class="space-y-3">
+                            <a href="/quiz" class="w-full flex items-center justify-center gap-2 py-3 bg-primary text-on-primary rounded-xl font-bold hover:opacity-90 transition-opacity">
+                                <span class="material-symbols-outlined">refresh</span>
+                                Update Path
+                            </a>
+                            <button class="w-full flex items-center justify-center gap-2 py-3 bg-surface-container-highest text-primary rounded-xl font-bold hover:bg-surface-container-high transition-colors">
+                                <span class="material-symbols-outlined">download</span>
+                                Export Progress
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-surface-container-low rounded-2xl p-8">
+                        <h4 class="text-lg font-bold text-on-surface mb-6">Journey Stats</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-on-surface-variant">Days Active</span>
+                                <span class="font-bold text-on-surface">1</span>
+                            </div>
+                            <div class="h-px bg-surface-container-high"></div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-on-surface-variant">Tasks Completed</span>
+                                <span id="sidebar-completed" class="font-bold text-primary">0/5</span>
+                            </div>
+                            <div class="h-px bg-surface-container-high"></div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-on-surface-variant">Current Streak</span>
+                                <span class="font-bold text-secondary">1 day</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Motivation Card -->
+                    <div class="bg-gradient-to-br from-primary to-primary-container rounded-2xl p-8 text-on-primary">
+                        <span class="material-symbols-outlined text-4xl mb-4 opacity-80">lightbulb</span>
+                        <h4 class="text-xl font-bold mb-2">Keep Going!</h4>
+                        <p class="text-sm text-on-primary/80">"The journey of a thousand miles begins with a single step."</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-auto px-12 py-8 bg-surface-dim/30 flex justify-between items-center text-xs text-on-surface-variant font-medium">
+            <div class="flex gap-8">
+                <span>© 2024 EDU-PATH Systems</span>
+                <a class="hover:text-primary" href="/">Dashboard</a>
+                <a class="hover:text-primary" href="/quiz">Career Quiz</a>
+                <a class="hover:text-primary" href="/progress">Progress</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                Progress Tracking Active
+            </div>
+        </footer>
+    </div>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/service-worker.js');
+        }
+
+        // Progress tracker logic
+        const checkboxes = document.querySelectorAll('.checklist-checkbox');
+        const progressBar = document.getElementById('progress-bar');
+        const progressCircle = document.getElementById('progress-circle');
+        const progressPercentage = document.getElementById('progress-percentage');
+        const progressText = document.getElementById('progress-text');
+        const completedCount = document.getElementById('completed-count');
+        const remainingCount = document.getElementById('remaining-count');
+        const sidebarCompleted = document.getElementById('sidebar-completed');
+        const totalCount = checkboxes.length;
+        const circumference = 339.292;
+
+        function updateProgress() {
+            const checked = document.querySelectorAll('.checklist-checkbox:checked').length;
+            const percentage = Math.round((checked / totalCount) * 100);
+
+            completedCount.textContent = checked;
+            remainingCount.textContent = totalCount - checked;
+            progressPercentage.textContent = percentage + '%';
+            progressText.textContent = percentage + '% Complete';
+            sidebarCompleted.textContent = checked + '/' + totalCount;
+
+            progressBar.style.width = percentage + '%';
+
+            const offset = circumference - (percentage / 100) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+
+            const progress = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem('eduProgress', JSON.stringify(progress));
+        }
+
+        // Load saved progress from localStorage
+        const savedProgress = localStorage.getItem('eduProgress');
+        if (savedProgress) {
+            const progress = JSON.parse(savedProgress);
+            checkboxes.forEach((cb, index) => {
+                cb.checked = progress[index] || false;
+                const label = cb.nextElementSibling;
+                if (cb.checked) label.classList.add('is-checked');
+            });
+            updateProgress();
+        }
+
+        // Toggle on change
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const label = this.nextElementSibling;
+                if (this.checked) {
+                    label.classList.add('is-checked');
+                } else {
+                    label.classList.remove('is-checked');
+                }
+                updateProgress();
+            });
+        });
+
+        // Reset button
+        document.getElementById('reset-progress').addEventListener('click', () => {
+            if (confirm('Reset all progress?')) {
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                    cb.nextElementSibling.classList.remove('is-checked');
+                });
+                localStorage.removeItem('eduProgress');
+                updateProgress();
+            }
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = themeToggle.querySelector('.material-symbols-outlined');
+
+        function updateThemeIcon(theme) {
+            themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+
+        // Initialize icon
+        updateThemeIcon(localStorage.getItem('theme') || 'light');
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+    </script>
+</body>
+</html>

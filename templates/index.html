@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#0059cc"/>
+    <title>EDU-PATH | Academic Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#dde9ff",
+                        "tertiary-fixed-dim": "#cfb8e7",
+                        "secondary-fixed": "#dce2f9",
+                        "surface-container-highest": "#d3e3ff",
+                        "on-surface-variant": "#416189",
+                        "primary-fixed": "#4c87fd",
+                        "secondary-dim": "#4c5366",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#000000",
+                        "secondary": "#585f72",
+                        "on-surface": "#0e335a",
+                        "surface-variant": "#d3e3ff",
+                        "error-dim": "#67040d",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#3c7aef",
+                        "on-tertiary-container": "#503e65",
+                        "on-tertiary-fixed-variant": "#59476f",
+                        "tertiary-container": "#dec5f5",
+                        "outline-variant": "#95b4e1",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-dim": "#5e4b73",
+                        "on-secondary": "#f9f8ff",
+                        "on-background": "#0e335a",
+                        "surface-dim": "#c5dbff",
+                        "on-tertiary-fixed": "#3c2a50",
+                        "tertiary-fixed": "#dec5f5",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#fa746f",
+                        "secondary-container": "#dce2f9",
+                        "on-secondary-container": "#4b5164",
+                        "surface-tint": "#0059cc",
+                        "outline": "#5e7ca7",
+                        "background": "#f8f9ff",
+                        "tertiary": "#6a5780",
+                        "on-tertiary": "#fff6ff",
+                        "secondary-fixed-dim": "#ced4eb",
+                        "on-primary-container": "#000312",
+                        "on-secondary-fixed": "#383f51",
+                        "inverse-primary": "#558dff",
+                        "on-primary-fixed-variant": "#001337",
+                        "on-error-container": "#6e0a12",
+                        "primary": "#0059cc",
+                        "on-primary": "#f9f8ff",
+                        "primary-container": "#4c87fd",
+                        "on-error": "#fff7f6",
+                        "on-secondary-fixed-variant": "#545b6e",
+                        "primary-dim": "#004db4",
+                        "inverse-on-surface": "#8f9eb5",
+                        "surface-container": "#e6eeff",
+                        "error": "#a83836",
+                        "inverse-surface": "#010f21"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+    <!-- SideNavBar Component -->
+    <aside class="h-screen w-64 flex flex-col sticky left-0 top-0 bg-slate-50 dark:bg-slate-900 py-8 px-6 z-50">
+        <div class="mb-12">
+            <span class="text-2xl font-black tracking-tighter text-blue-700 dark:text-blue-400">EDU-PATH</span>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant mt-1">Academic Sanctuary</p>
+        </div>
+        <nav class="flex-1 space-y-2">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20" href="{{ url_for('index') }}">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-inter tracking-tight">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="{{ url_for('quiz') }}">
+                <span class="material-symbols-outlined">auto_stories</span>
+                <span class="font-inter tracking-tight">Career Quiz</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="{{ url_for('progress') }}">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-inter tracking-tight">Progress</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="{{ url_for('resources') }}">
+                <span class="material-symbols-outlined">library_books</span>
+                <span class="font-inter tracking-tight">Resources</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="#">
+                <span class="material-symbols-outlined">group</span>
+                <span class="font-inter tracking-tight">Study Groups</span>
+            </a>
+        </nav>
+        <div class="mt-auto space-y-4">
+            <a href="{{ url_for('quiz') }}" class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 px-4 rounded-xl font-bold shadow-sm flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">add</span>
+                New Research
+            </a>
+            <div class="pt-6 border-t border-blue-100 dark:border-blue-800 space-y-2">
+                <a id="settings-link" class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50" href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Settings</span>
+                </a>
+                {% if logged_in %}
+                <a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50" href="{{ url_for('logout') }}">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Logout</span>
+                </a>
+                {% else %}
+                <a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50" href="{{ url_for('login') }}">
+                    <span class="material-symbols-outlined">login</span>
+                    <span>Login</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+        <!-- TopNavBar Component -->
+        <header class="sticky top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center h-20 px-12 ml-0 shadow-sm shadow-blue-900/5">
+            <div class="flex items-center gap-8">
+                <div class="relative w-96">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                    <input class="w-full pl-12 pr-4 py-2.5 bg-surface-container-low rounded-xl border-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest text-sm" placeholder="Search curriculum, mentors, archives..." type="text"/>
+                </div>
+            </div>
+            <nav class="flex items-center gap-12">
+                <a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-inter text-sm font-medium tracking-wide" href="{{ url_for('index') }}">Dashboard</a>
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="{{ url_for('quiz') }}">Career Quiz</a>
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="{{ url_for('progress') }}">Progress</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button id="theme-toggle" class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+                {% if logged_in %}
+                <a href="/logout" class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container ring-4 ring-surface-container-low flex items-center justify-center bg-primary text-on-primary font-bold" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </a>
+                {% else %}
+                <a href="/login" class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container ring-4 ring-surface-container-low flex items-center justify-center bg-primary text-on-primary font-bold">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Main Content Canvas -->
+        <main class="flex-1 overflow-y-auto px-12 py-16 max-w-7xl mx-auto w-full">
+            <!-- Hero Section: Editorial Style -->
+            <section class="grid grid-cols-12 gap-12 items-center mb-32">
+                <div class="col-span-7">
+                    <span class="label-md tracking-[0.2em] font-bold text-primary mb-6 block uppercase">Welcome to the Sanctuary</span>
+                    <h1 class="text-[5rem] font-black tracking-tighter leading-[0.95] text-on-surface mb-8">
+                        Guiding Learning,<br/>
+                        <span class="text-primary-fixed">Shaping Careers.</span>
+                    </h1>
+                    <p class="body-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed">
+                        Navigate the complexities of academia with a structured, minimalist approach designed for the modern scholar. Your path to mastery begins here.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <a href="/quiz" class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-10 py-5 rounded-xl font-bold text-lg hover:shadow-lg transition-all active:scale-95 inline-flex items-center gap-2">
+                            Start Career Quiz
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                        {% if logged_in %}
+                        <a href="/logout" class="bg-surface-container-highest text-primary px-10 py-5 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all active:scale-95">
+                            Logout
+                        </a>
+                        {% else %}
+                        <a href="/login" class="bg-surface-container-highest text-primary px-10 py-5 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all active:scale-95">
+                            Login
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-span-5 relative">
+                    <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl relative z-10 group">
+                        <img alt="Student learning" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80"/>
+                        <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-tertiary-container rounded-full blur-[100px] opacity-40 -z-0"></div>
+                </div>
+            </section>
+
+            <!-- Learning Bento Grid -->
+            <section class="mb-32">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <h2 class="text-4xl font-bold tracking-tight text-on-surface mb-4">Core Pathways</h2>
+                        <p class="text-on-surface-variant max-w-md">Select your specialization area to begin your curated academic journey.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-secondary-container px-4 py-2 rounded-full flex items-center gap-2">
+                            <span class="w-2 h-2 bg-primary rounded-full"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-on-secondary-container">24 New Modules</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 grid-rows-2 gap-8 h-[700px]">
+                    <!-- Bento Card 1 -->
+                    <div class="col-span-8 bg-surface-container-low rounded-[2rem] p-10 flex flex-col justify-between relative overflow-hidden group cursor-pointer hover:shadow-xl transition-shadow">
+                        <div class="relative z-10">
+                            <span class="label-md font-bold text-primary bg-white/50 backdrop-blur px-3 py-1 rounded-full">Advanced Analytics</span>
+                            <h3 class="text-3xl font-bold mt-6 mb-4">Data Science & AI</h3>
+                            <p class="max-w-sm text-on-surface-variant leading-relaxed">Master the architecture of large-scale information systems and neural patterns.</p>
+                        </div>
+                        <div class="flex items-center gap-4 relative z-10">
+                            <div class="flex -space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white text-xs font-bold border-2 border-surface">+2k</div>
+                            </div>
+                            <span class="text-sm font-medium text-on-surface-variant">Active Researchers</span>
+                        </div>
+                        <div class="absolute right-0 bottom-0 w-1/2 h-full opacity-10 group-hover:opacity-20 transition-opacity">
+                            <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"/>
+                        </div>
+                    </div>
+                    <!-- Bento Card 2 -->
+                    <a href="/quiz" class="col-span-4 bg-surface-container-highest rounded-[2rem] p-10 flex flex-col group cursor-pointer hover:shadow-lg transition-shadow">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary mb-8 shadow-sm group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined">psychology</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Take Career Quiz</h3>
+                        <p class="text-on-surface-variant text-sm mb-12 flex-1">Discover your ideal career path through our personalized assessment.</p>
+                        <div class="pt-6 border-t border-white/30 flex justify-between items-center">
+                            <span class="text-xs font-bold uppercase tracking-widest text-primary">5 Minutes</span>
+                            <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                        </div>
+                    </a>
+                    <!-- Bento Card 3 -->
+                    <a href="/progress" class="col-span-4 bg-white border border-outline-variant/10 rounded-[2rem] p-10 flex flex-col group cursor-pointer shadow-sm hover:shadow-xl transition-shadow">
+                        <div class="w-14 h-14 bg-surface-container-low rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:rotate-12 transition-transform">
+                            <span class="material-symbols-outlined">trending_up</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Track Progress</h3>
+                        <p class="text-on-surface-variant text-sm mb-12 flex-1">Monitor your learning journey and celebrate milestones.</p>
+                        <div class="pt-6 border-t border-surface-container-high flex justify-between items-center">
+                            <span class="text-xs font-bold uppercase tracking-widest text-primary">View Stats</span>
+                            <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                        </div>
+                    </a>
+                    <!-- Bento Card 4 -->
+                    <div class="col-span-8 bg-on-surface text-surface rounded-[2rem] p-10 relative overflow-hidden flex items-center">
+                        <div class="w-1/2 relative z-10">
+                            <h3 class="text-3xl font-bold mb-4">Personalized Learning</h3>
+                            <p class="text-inverse-on-surface mb-8">Get AI-powered career recommendations and curated learning roadmaps tailored to your goals.</p>
+                            <a href="/quiz" class="bg-primary px-6 py-3 rounded-xl font-bold hover:bg-primary-container transition-colors inline-block">Start Assessment</a>
+                        </div>
+                        <div class="absolute right-0 top-0 h-full w-1/2 flex items-center justify-center opacity-10">
+                            <span class="material-symbols-outlined text-[15rem]">school</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Progress Banner -->
+            <section class="bg-surface-container-low rounded-[2rem] p-12 mb-32 flex items-center gap-16 relative overflow-hidden">
+                <div class="relative z-10 w-2/3">
+                    <h2 class="text-3xl font-bold mb-6">Your Learning Journey</h2>
+                    <div class="w-full h-4 bg-surface-container-highest rounded-full mb-6">
+                        <div class="h-full bg-primary rounded-full w-[0%]" id="home-progress-bar"></div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-on-surface-variant font-medium">Begin your path by taking the career quiz</p>
+                        <a href="/quiz" class="flex items-center gap-2 font-bold text-primary group">
+                            Get Started
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative z-10 w-1/3 flex justify-end">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm max-w-[240px] text-center">
+                        <span class="text-4xl font-black text-primary block mb-2">0%</span>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Journey Started</p>
+                    </div>
+                </div>
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-auto px-12 py-16 bg-on-surface text-surface-container-high border-t border-white/5">
+            <div class="max-w-7xl mx-auto grid grid-cols-12 gap-12">
+                <div class="col-span-4">
+                    <span class="text-2xl font-black tracking-tighter text-white mb-6 block">EDU-PATH</span>
+                    <p class="text-sm text-inverse-on-surface leading-relaxed max-w-xs">
+                        A sanctuary for deep intellectual growth and professional career mapping. Built for the thinkers of tomorrow.
+                    </p>
+                </div>
+                <div class="col-span-2">
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-white mb-6">Navigate</h5>
+                    <ul class="space-y-3 text-sm text-inverse-on-surface">
+                        <li><a class="hover:text-white transition-colors" href="/">Dashboard</a></li>
+                        <li><a class="hover:text-white transition-colors" href="/quiz">Career Quiz</a></li>
+                        <li><a class="hover:text-white transition-colors" href="/progress">Progress</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2">
+                    <h5 class="text-xs font-bold uppercase tracking-widest text-white mb-6">Account</h5>
+                    <ul class="space-y-3 text-sm text-inverse-on-surface">
+                        <li><a class="hover:text-white transition-colors" href="/login">Login</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-4 flex flex-col items-end">
+                    <p class="text-[10px] uppercase tracking-widest opacity-40">© 2024 EDU-PATH Academic Sanctuary. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button -->
+    <a href="/quiz" class="fixed bottom-12 right-12 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50 hover:scale-110 active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-3xl">edit_note</span>
+    </a>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/service-worker.js');
+        }
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const settingsLink = document.getElementById('settings-link');
+        const htmlElement = document.documentElement;
+        const themeIcon = themeToggle.querySelector('.material-symbols-outlined');
+
+        // Check for saved theme or default to light
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.className = savedTheme;
+        updateThemeIcon(savedTheme);
+
+        const toggleTheme = () => {
+            const currentTheme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.className = newTheme;
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        };
+
+        themeToggle.addEventListener('click', toggleTheme);
+        if (settingsLink) settingsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleTheme();
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+    </script>
+</body>
+</html>

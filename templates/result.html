@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#0059cc"/>
+    <title>Your Career Path - EDU-PATH</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#dde9ff",
+                        "tertiary-fixed-dim": "#cfb8e7",
+                        "secondary-fixed": "#dce2f9",
+                        "surface-container-highest": "#d3e3ff",
+                        "on-surface-variant": "#416189",
+                        "primary-fixed": "#4c87fd",
+                        "secondary-dim": "#4c5366",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#000000",
+                        "secondary": "#585f72",
+                        "on-surface": "#0e335a",
+                        "surface-variant": "#d3e3ff",
+                        "error-dim": "#67040d",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#3c7aef",
+                        "on-tertiary-container": "#503e65",
+                        "on-tertiary-fixed-variant": "#59476f",
+                        "tertiary-container": "#dec5f5",
+                        "outline-variant": "#95b4e1",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-dim": "#5e4b73",
+                        "on-secondary": "#f9f8ff",
+                        "on-background": "#0e335a",
+                        "surface-dim": "#c5dbff",
+                        "on-tertiary-fixed": "#3c2a50",
+                        "tertiary-fixed": "#dec5f5",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#fa746f",
+                        "secondary-container": "#dce2f9",
+                        "on-secondary-container": "#4b5164",
+                        "surface-tint": "#0059cc",
+                        "outline": "#5e7ca7",
+                        "background": "#f8f9ff",
+                        "tertiary": "#6a5780",
+                        "on-tertiary": "#fff6ff",
+                        "secondary-fixed-dim": "#ced4eb",
+                        "on-primary-container": "#000312",
+                        "on-secondary-fixed": "#383f51",
+                        "inverse-primary": "#558dff",
+                        "on-primary-fixed-variant": "#001337",
+                        "on-error-container": "#6e0a12",
+                        "primary": "#0059cc",
+                        "on-primary": "#f9f8ff",
+                        "primary-container": "#4c87fd",
+                        "on-error": "#fff7f6",
+                        "on-secondary-fixed-variant": "#545b6e",
+                        "primary-dim": "#004db4",
+                        "inverse-on-surface": "#8f9eb5",
+                        "surface-container": "#e6eeff",
+                        "error": "#a83836",
+                        "inverse-surface": "#010f21"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .roadmap-card {
+            transition: all 0.3s ease;
+        }
+        .roadmap-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 89, 204, 0.1);
+        }
+    </style>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+    <!-- SideNavBar -->
+    <aside class="h-screen w-64 flex flex-col sticky left-0 top-0 bg-slate-50 dark:bg-slate-900 py-8 px-6 z-50">
+        <div class="mb-12">
+            <a href="/" class="text-2xl font-black tracking-tighter text-blue-700 dark:text-blue-400">EDU-PATH</a>
+            <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-on-surface-variant mt-1">Academic Sanctuary</p>
+        </div>
+        <nav class="flex-1 space-y-2">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="/">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-inter tracking-tight">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20" href="/quiz">
+                <span class="material-symbols-outlined">auto_stories</span>
+                <span class="font-inter tracking-tight">Career Quiz</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="/progress">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-inter tracking-tight">Progress</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-150 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50 dark:hover:bg-blue-800/30" href="#">
+                <span class="material-symbols-outlined">library_books</span>
+                <span class="font-inter tracking-tight">Resources</span>
+            </a>
+        </nav>
+        <div class="mt-auto space-y-4">
+            <a href="/login" class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 font-medium hover:bg-blue-100/50">
+                <span class="material-symbols-outlined">login</span>
+                <span>Login</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+        <!-- TopNavBar -->
+        <header class="sticky top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center h-20 px-12 ml-0 shadow-sm shadow-blue-900/5">
+            <div class="flex items-center gap-8">
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl w-64 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all" placeholder="Search curriculum..." type="text"/>
+                </div>
+            </div>
+            <nav class="flex items-center gap-12">
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="/">Dashboard</a>
+                <a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-inter text-sm font-medium tracking-wide" href="/quiz">Career Quiz</a>
+                <a class="text-slate-600 dark:text-slate-400 font-inter text-sm font-medium tracking-wide hover:text-blue-600 transition-all" href="/progress">Progress</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <a href="/login" class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container ring-4 ring-surface-container-low flex items-center justify-center bg-primary text-on-primary font-bold">
+                    <span class="material-symbols-outlined">person</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto px-12 py-16 max-w-7xl mx-auto w-full">
+            <!-- Hero Results Section -->
+            <section class="grid grid-cols-12 gap-12 items-center mb-20">
+                <div class="col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold tracking-widest uppercase">
+                        <span class="material-symbols-outlined text-sm">verified</span>
+                        Career Recommendation
+                    </div>
+                    <h1 class="text-[4rem] font-black leading-[1.1] tracking-tighter text-on-surface">
+                        {% if career %}{{ career }}{% else %}Data Scientist{% endif %}
+                    </h1>
+                    <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        {% if description %}{{ description }}{% else %}Based on your interest in technology, intermediate skill level, and goal to upskill in your current field, this career path offers exceptional growth potential and aligns with market demand.{% endif %}
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <a href="/progress" class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 flex items-center gap-3 hover:shadow-xl hover:scale-105 transition-all">
+                            Track Progress
+                            <span class="material-symbols-outlined">trending_up</span>
+                        </a>
+                        <a href="/quiz" class="bg-surface-container-highest text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all flex items-center gap-2">
+                            <span class="material-symbols-outlined">refresh</span>
+                            Retake Quiz
+                        </a>
+                    </div>
+                </div>
+                <div class="col-span-5 relative">
+                    <div class="relative group rounded-[2rem] overflow-hidden bg-gradient-to-br from-primary/20 to-primary-container/20 p-8">
+                        <div class="glass-card p-8 rounded-2xl shadow-xl border border-white/20 relative z-10">
+                            <div class="flex justify-between items-end mb-8">
+                                <div>
+                                    <p class="text-xs font-black uppercase tracking-tighter text-primary mb-1">Market Demand</p>
+                                    <h3 class="text-3xl font-bold text-on-surface">High</h3>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs font-black uppercase tracking-tighter text-primary mb-1">Growth</p>
+                                    <h3 class="text-2xl font-bold text-on-surface">+28%</h3>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between text-sm font-semibold text-on-surface-variant">
+                                    <span>Path Relevance</span>
+                                    <span>94%</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary to-primary-container w-[94%] rounded-full"></div>
+                                </div>
+                                <div class="flex justify-between text-sm font-semibold text-on-surface-variant pt-2">
+                                    <span>Job Openings</span>
+                                    <span>125k+</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-secondary to-secondary-container w-[78%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-tertiary-container rounded-full blur-[80px] opacity-60"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Roadmap: Bento Grid -->
+            <section class="space-y-8 mb-20">
+                <div class="flex items-end justify-between">
+                    <div>
+                        <h4 class="text-sm uppercase tracking-[0.2em] text-primary font-bold mb-2">Curriculum breakdown</h4>
+                        <h3 class="text-4xl font-bold text-on-surface">Your Mastery Roadmap</h3>
+                    </div>
+                    <p class="text-on-surface-variant text-sm max-w-xs text-right">
+                        A structured progression designed by leading academics to take you from foundation to professional proficiency.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-12 grid-rows-2 gap-6 h-auto md:h-[600px]">
+                    <!-- Step 1: Foundations -->
+                    <div class="col-span-12 md:col-span-4 row-span-2 bg-surface-container-low rounded-2xl p-8 flex flex-col justify-between hover:bg-surface-container-high transition-colors roadmap-card">
+                        <div class="space-y-6">
+                            <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+                                <span class="material-symbols-outlined text-2xl">foundation</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider">Phase 01</span>
+                                <h5 class="text-2xl font-bold text-on-surface mt-1 mb-3">Foundations</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed">
+                                    Establish the core principles and mathematical underpinnings required for advanced specialization.
+                                </p>
+                            </div>
+                        </div>
+                        <ul class="space-y-4 pt-8 border-t border-primary/10">
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Core Theory & Ethics
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Computational Logic
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                Statistics & Probability
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 2: Technical Deep-Dive -->
+                    <div class="col-span-12 md:col-span-8 bg-surface-container-lowest rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-center border border-outline-variant/15 hover:shadow-lg transition-shadow roadmap-card">
+                        <div class="flex-1 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-[10px] font-black tracking-widest uppercase">Intensive</span>
+                                <span class="text-xs font-bold text-on-surface-variant">Phase 02</span>
+                            </div>
+                            <h5 class="text-2xl font-bold text-on-surface">Technical Deep-Dive</h5>
+                            <p class="text-on-surface-variant text-sm max-w-md">
+                                Practical application of theories through complex problem-solving and industry-standard tooling environments.
+                            </p>
+                            <div class="flex gap-2 pt-2">
+                                <span class="px-3 py-1 bg-surface-container-low text-primary rounded-lg text-xs font-bold">12 Weeks</span>
+                                <span class="px-3 py-1 bg-surface-container-low text-primary rounded-lg text-xs font-bold">4 Projects</span>
+                                <span class="px-3 py-1 bg-surface-container-low text-primary rounded-lg text-xs font-bold">Certificate</span>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/3 h-48 md:h-full rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center">
+                            <span class="material-symbols-outlined text-6xl text-primary/30">code</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Synthesis -->
+                    <div class="col-span-12 md:col-span-4 bg-surface-container-low rounded-2xl p-8 space-y-4 hover:bg-surface-container-high transition-colors roadmap-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">Phase 03</span>
+                                <h5 class="text-xl font-bold text-on-surface">Synthesis</h5>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">hub</span>
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">
+                            Integrating disparate skills into a cohesive professional identity. Multi-disciplinary collaborative sprints.
+                        </p>
+                    </div>
+
+                    <!-- Step 4: Portfolio -->
+                    <div class="col-span-12 md:col-span-4 bg-primary text-on-primary rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden roadmap-card">
+                        <div class="absolute -right-4 -top-4 opacity-20">
+                            <span class="material-symbols-outlined text-[100px]">workspace_premium</span>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="text-xs font-bold text-on-primary/80 uppercase tracking-wider block mb-1">Phase 04</span>
+                            <h5 class="text-2xl font-bold leading-tight mb-3">Portfolio & Certification</h5>
+                            <p class="text-on-primary/80 text-sm">
+                                The final stage. Documenting your growth and presenting your thesis to the EDU-PATH board.
+                            </p>
+                        </div>
+                        <button class="mt-4 py-3 bg-white text-primary rounded-xl font-black text-xs uppercase tracking-widest hover:bg-opacity-90 transition-opacity relative z-10">
+                            View Prerequisites
+                        </button>
+                    </div>
+
+                    <!-- Additional: Career Outlook -->
+                    <div class="col-span-12 md:col-span-4 bg-surface-container-highest rounded-2xl p-8 flex flex-col justify-center items-center text-center border border-outline-variant/10 roadmap-card">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-4">trending_up</span>
+                        <h5 class="text-lg font-bold text-on-surface mb-2">Career Outlook</h5>
+                        <p class="text-3xl font-black text-primary mb-1">$85k - $150k</p>
+                        <p class="text-xs text-on-surface-variant">Average salary range</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Cards -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                <a href="/progress" class="bg-surface-container-low rounded-2xl p-8 flex flex-col items-center text-center hover:bg-surface-container-high transition-colors group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">track_changes</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-on-surface mb-2">Track Progress</h4>
+                    <p class="text-sm text-on-surface-variant">Monitor your learning milestones and achievements</p>
+                </a>
+                <a href="/quiz" class="bg-surface-container-low rounded-2xl p-8 flex flex-col items-center text-center hover:bg-surface-container-high transition-colors group">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">refresh</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-on-surface mb-2">Retake Quiz</h4>
+                    <p class="text-sm text-on-surface-variant">Explore different career paths and options</p>
+                </a>
+                <div class="bg-surface-container-low rounded-2xl p-8 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center text-tertiary mb-4">
+                        <span class="material-symbols-outlined text-3xl">share</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-on-surface mb-2">Share Results</h4>
+                    <p class="text-sm text-on-surface-variant">Export or share your career recommendation</p>
+                </div>
+            </section>
+
+            <!-- Support Section -->
+            <section class="glass-card p-10 rounded-3xl border border-outline-variant/10 flex flex-col md:flex-row items-center justify-between bg-surface-container-low/40 gap-8">
+                <div class="flex items-center gap-8">
+                    <div class="w-20 h-20 bg-surface-container-lowest rounded-2xl shadow-inner flex items-center justify-center">
+                        <span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">emoji_objects</span>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-on-surface">Need a mentor's perspective?</h4>
+                        <p class="text-on-surface-variant max-w-md">Schedule a 15-minute diagnostic call with an industry expert to validate your career choice.</p>
+                    </div>
+                </div>
+                <button class="px-8 py-4 bg-on-surface text-surface rounded-xl font-bold text-sm tracking-wide hover:opacity-90 transition-opacity whitespace-nowrap">
+                    Book Consultation
+                </button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-auto px-12 py-8 bg-surface-dim/30 flex justify-between items-center text-xs text-on-surface-variant font-medium">
+            <div class="flex gap-8">
+                <span>© 2024 EDU-PATH Systems</span>
+                <a class="hover:text-primary" href="/">Dashboard</a>
+                <a class="hover:text-primary" href="/quiz">Career Quiz</a>
+                <a class="hover:text-primary" href="/progress">Progress</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                Recommendation Generated
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/service-worker.js');
+        }
+    </script>
+</body>
+</html>

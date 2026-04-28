@@ -1,0 +1,246 @@
+/* ========================================
+   EDU-PATH - Academic Sanctuary
+   Tailwind CSS Custom Styles & Utilities
+   ======================================== */
+
+/* CSS Variables for Material Design 3 Colors */
+:root {
+    --surface-container-high: #dde9ff;
+    --tertiary-fixed-dim: #cfb8e7;
+    --secondary-fixed: #dce2f9;
+    --surface-container-highest: #d3e3ff;
+    --on-surface-variant: #416189;
+    --primary-fixed: #4c87fd;
+    --secondary-dim: #4c5366;
+    --surface-bright: #f8f9ff;
+    --on-primary-fixed: #000000;
+    --secondary: #585f72;
+    --on-surface: #0e335a;
+    --surface-variant: #d3e3ff;
+    --error-dim: #67040d;
+    --surface: #f8f9ff;
+    --primary-fixed-dim: #3c7aef;
+    --on-tertiary-container: #503e65;
+    --on-tertiary-fixed-variant: #59476f;
+    --tertiary-container: #dec5f5;
+    --outline-variant: #95b4e1;
+    --surface-container-low: #eff4ff;
+    --tertiary-dim: #5e4b73;
+    --on-secondary: #f9f8ff;
+    --on-background: #0e335a;
+    --surface-dim: #c5dbff;
+    --on-tertiary-fixed: #3c2a50;
+    --tertiary-fixed: #dec5f5;
+    --surface-container-lowest: #ffffff;
+    --error-container: #fa746f;
+    --secondary-container: #dce2f9;
+    --on-secondary-container: #4b5164;
+    --surface-tint: #0059cc;
+    --outline: #5e7ca7;
+    --background: #f8f9ff;
+    --tertiary: #6a5780;
+    --on-tertiary: #fff6ff;
+    --secondary-fixed-dim: #ced4eb;
+    --on-primary-container: #000312;
+    --on-secondary-fixed: #383f51;
+    --inverse-primary: #558dff;
+    --on-primary-fixed-variant: #001337;
+    --on-error-container: #6e0a12;
+    --primary: #0059cc;
+    --on-primary: #f9f8ff;
+    --primary-container: #4c87fd;
+    --on-error: #fff7f6;
+    --on-secondary-fixed-variant: #545b6e;
+    --primary-dim: #004db4;
+    --inverse-on-surface: #8f9eb5;
+    --surface-container: #e6eeff;
+    --error: #a83836;
+    --inverse-surface: #010f21;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material Icons */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+/* Glass Morphism Effect */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-container-low);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--outline-variant);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--outline);
+}
+
+/* Selection Color */
+::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+/* Focus Styles */
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Animation Utilities */
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Quiz Card Styles */
+.quiz-option:checked + .quiz-label {
+    border-color: var(--primary);
+    background: var(--surface-container-low);
+    box-shadow: 0 0 0 3px var(--primary-fixed-dim);
+}
+
+.quiz-option:checked + .quiz-label .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Checklist Styles */
+.checklist-checkbox:checked + .checklist-label {
+    background: var(--secondary-container);
+    border-color: var(--secondary);
+}
+
+.checklist-checkbox:checked + .checklist-label .check-icon {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.checklist-checkbox:checked + .checklist-label .check-icon::after {
+    opacity: 1;
+}
+
+.checklist-checkbox:checked + .checklist-label .checklist-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Progress Ring */
+.progress-ring-circle {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+    .mobile-hidden {
+        display: none !important;
+    }
+
+    .mobile-full {
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .desktop-hidden {
+        display: none !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

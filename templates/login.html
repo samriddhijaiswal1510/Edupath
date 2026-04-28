@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#0059cc"/>
+    <title>Login | EDU-PATH Academic Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#dde9ff",
+                        "tertiary-fixed-dim": "#cfb8e7",
+                        "secondary-fixed": "#dce2f9",
+                        "surface-container-highest": "#d3e3ff",
+                        "on-surface-variant": "#416189",
+                        "primary-fixed": "#4c87fd",
+                        "secondary-dim": "#4c5366",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#000000",
+                        "secondary": "#585f72",
+                        "on-surface": "#0e335a",
+                        "surface-variant": "#d3e3ff",
+                        "error-dim": "#67040d",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#3c7aef",
+                        "on-tertiary-container": "#503e65",
+                        "on-tertiary-fixed-variant": "#59476f",
+                        "tertiary-container": "#dec5f5",
+                        "outline-variant": "#95b4e1",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-dim": "#5e4b73",
+                        "on-secondary": "#f9f8ff",
+                        "on-background": "#0e335a",
+                        "surface-dim": "#c5dbff",
+                        "on-tertiary-fixed": "#3c2a50",
+                        "tertiary-fixed": "#dec5f5",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#fa746f",
+                        "secondary-container": "#dce2f9",
+                        "on-secondary-container": "#4b5164",
+                        "surface-tint": "#0059cc",
+                        "outline": "#5e7ca7",
+                        "background": "#f8f9ff",
+                        "tertiary": "#6a5780",
+                        "on-tertiary": "#fff6ff",
+                        "secondary-fixed-dim": "#ced4eb",
+                        "on-primary-container": "#000312",
+                        "on-secondary-fixed": "#383f51",
+                        "inverse-primary": "#558dff",
+                        "on-primary-fixed-variant": "#001337",
+                        "on-error-container": "#6e0a12",
+                        "primary": "#0059cc",
+                        "on-primary": "#f9f8ff",
+                        "primary-container": "#4c87fd",
+                        "on-error": "#fff7f6",
+                        "on-secondary-fixed-variant": "#545b6e",
+                        "primary-dim": "#004db4",
+                        "inverse-on-surface": "#8f9eb5",
+                        "surface-container": "#e6eeff",
+                        "error": "#a83836",
+                        "inverse-surface": "#010f21"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Inter"],
+                        body: ["Inter"],
+                        label: ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .shadow-ambient {
+            box-shadow: 0 24px 40px rgba(14, 51, 90, 0.05);
+        }
+    </style>
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="apple-touch-icon" href="/static/icon-192.png">
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20 selection:text-primary min-h-screen flex flex-col">
+    <!-- Main Content Canvas -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12 relative overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-surface-container-low blur-[100px] -z-10"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-[30vw] h-[30vw] rounded-full bg-primary/5 blur-[120px] -z-10"></div>
+
+        <!-- Login "Sanctuary" Card -->
+        <div class="w-full max-w-5xl flex flex-col md:flex-row bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-ambient min-h-[720px]">
+            <!-- Left Side: Editorial Brand Panel -->
+            <div class="w-full md:w-5/12 bg-surface-container-low p-12 flex flex-col justify-between relative">
+                <div class="relative z-10">
+                    <a href="/" class="flex items-center gap-3 mb-16">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-container rounded-xl flex items-center justify-center text-on-primary">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+                        </div>
+                        <span class="text-2xl font-black tracking-tighter text-primary">EDU-PATH</span>
+                    </a>
+                    <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tighter leading-[0.95] text-on-primary-container mb-6">
+                        Return to your <br/> Academic <br/> Sanctuary.
+                    </h1>
+                    <p class="text-on-surface-variant text-lg max-w-[280px] leading-relaxed">
+                        A quiet, authoritative space for your intellectual journey to flourish.
+                    </p>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex flex-col gap-4">
+                        <a href="/quiz" class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+                                <span class="material-symbols-outlined">explore</span>
+                            </div>
+                            <span class="text-sm font-semibold tracking-wide uppercase text-on-surface-variant">Explore Career Paths</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 right-0 w-full h-full opacity-10 pointer-events-none overflow-hidden">
+                    <img alt="" class="w-full h-full object-cover grayscale" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80"/>
+                </div>
+            </div>
+
+            <!-- Right Side: Login Form Panel -->
+            <div class="w-full md:w-7/12 p-8 md:p-16 lg:p-24 flex flex-col justify-center bg-surface-container-lowest">
+                <div class="max-w-md w-full mx-auto md:mx-0">
+                    <div class="mb-10">
+                        <span class="text-[0.75rem] font-bold tracking-[0.1em] uppercase text-primary block mb-2">Welcome Back</span>
+                        <h2 class="text-3xl font-bold tracking-tight text-on-surface">Login to Portal</h2>
+                    </div>
+                    <form method="POST" action="/login" class="space-y-6">
+                        <!-- Input Group: Username -->
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-semibold text-on-surface-variant ml-1" for="email">Email Address</label>
+                            <div class="relative group">
+                                <input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-on-surface placeholder:text-outline-variant/60 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-300 outline-none" id="email" name="email" placeholder="curator@edupath.edu" type="email" required/>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant group-focus-within:text-primary transition-colors">account_circle</span>
+                            </div>
+                        </div>
+                        <!-- Input Group: Password -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center px-1">
+                                <label class="text-sm font-semibold text-on-surface-variant" for="password">Password</label>
+                                <a class="text-xs font-bold text-primary hover:underline" href="#">Forgot?</a>
+                            </div>
+                            <div class="relative group">
+                                <input class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 text-on-surface placeholder:text-outline-variant/60 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-300 outline-none" id="password" name="password" placeholder="••••••••" type="password" required/>
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant group-focus-within:text-primary transition-colors">lock</span>
+                            </div>
+                        </div>
+                        <!-- CTA Button -->
+                        <button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all duration-200 mt-4 flex items-center justify-center gap-2" type="submit">
+                            <span>Login to Sanctuary</span>
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </button>
+                    </form>
+                    <!-- Divider -->
+                    <div class="relative my-12">
+                        <div aria-hidden="true" class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-surface-container-high"></div>
+                        </div>
+                        <div class="relative flex justify-center text-xs uppercase tracking-widest font-bold">
+                            <span class="bg-surface-container-lowest px-4 text-outline-variant">Quick Access</span>
+                        </div>
+                    </div>
+                    <!-- Quick Links -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="/quiz" class="flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-sm font-semibold text-on-secondary-container">
+                            <span class="material-symbols-outlined">quiz</span>
+                            Take Quiz
+                        </a>
+                        <a href="/" class="flex items-center justify-center gap-3 py-3.5 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-sm font-semibold text-on-secondary-container">
+                            <span class="material-symbols-outlined">home</span>
+                            Home
+                        </a>
+                    </div>
+                    <p class="mt-12 text-center text-on-surface-variant text-sm font-medium">
+                        New to the sanctuary?
+                        <a class="text-primary font-bold hover:underline ml-1" href="#">Register Account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Meta -->
+    <footer class="py-8 px-12 flex flex-col md:flex-row justify-between items-center text-on-surface-variant/60 gap-4">
+        <p class="text-[0.7rem] uppercase tracking-widest font-bold">© 2024 EDU-PATH Systems. All Rights Reserved.</p>
+        <div class="flex gap-8 text-[0.7rem] uppercase tracking-widest font-bold">
+            <a class="hover:text-primary transition-colors" href="/">Dashboard</a>
+            <a class="hover:text-primary transition-colors" href="/quiz">Career Quiz</a>
+            <a class="hover:text-primary transition-colors" href="/progress">Progress</a>
+        </div>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/service-worker.js');
+        }
+    </script>
+</body>
+</html>
